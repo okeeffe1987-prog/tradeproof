@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TradeProof — Cannock, Hednesford &amp; Staffordshire</title>
+  <style>
+    :root {
+      --navy: #0b1324;
+      --slate: #475569;
+      --border: #e2e8f0;
+      --green: #059669;
+      --green-dark: #047857;
+      --green-bg: #ecfdf5;
+      --bg: #f8fafc;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--navy); line-height: 1.5; }
+    header { background: #fff; border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 20; }
+    .nav { max-width: 1080px; margin: 0 auto; padding: 12px 16px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+    .brand { font-weight: 800; font-size: 1.15rem; color: var(--navy); text-decoration: none; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .tab-link { text-decoration: none; color: var(--navy); background: #fff; border: 1px solid var(--border); padding: 7px 12px; border-radius: 8px; font-weight: 600; font-size: .9rem; }
+    .tab-link.active { border-color: var(--navy); background: #eef2f7; }
+    .tab-link.cta { background: var(--green); border-color: var(--green); color: #fff; }
+    .hero { background: var(--navy); color: #fff; padding: 40px 16px; text-align: center; }
+    .hero p { color: #cbd5e1; max-width: 620px; margin: 10px auto 20px; }
+    .search-box { max-width: 780px; margin: 0 auto; background: #fff; padding: 10px; border-radius: 10px; display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; }
+    .search-box select, .search-box input, .field input, .field select { width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 8px; font-size: .95rem; background: #fff; color: var(--navy); }
+    .btn { display: inline-flex; justify-content: center; align-items: center; gap: 6px; padding: 10px 14px; border-radius: 8px; border: 1px solid var(--border); background: #fff; color: var(--navy); font-weight: 700; text-decoration: none; cursor: pointer; font-size: .92rem; }
+    .btn-green { background: var(--green); border-color: var(--green); color: #fff; }
+    .btn-green:hover { background: var(--green-dark); }
+    .wrap { max-width: 1080px; margin: 24px auto; padding: 0 16px 64px; }
+    .view { display: none; }
+    .view.active { display: block; }
+    .panel { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 16px; }
+    .grid { display: grid; gap: 14px; }
+    .card { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 16px; display: grid; grid-template-columns: 150px 1fr 165px; gap: 16px; align-items: center; }
+    .card img { width: 100%; height: 110px; object-fit: cover; border-radius: 8px; background: #e2e8f0; }
+    .pill { display: inline-block; background: var(--green-bg); color: var(--green-dark); font-size: .78rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; margin: 6px 6px 6px 0; }
+    .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: .85rem; font-weight: 700; margin-bottom: 4px; }
+    .modal-bg { position: fixed; inset: 0; background: rgba(11,19,36,.65); display: none; place-items: center; padding: 16px; z-index: 50; }
+    .modal-bg.open { display: grid; }
+    .modal-card { background: #fff; border-radius: 12px; max-width: 600px; width: 100%; padding: 22px; }
+    @media (max-width: 780px) { .search-box, .card, .cols { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <a class="brand" href="#home">✓ TradeProof</a>
+      <nav class="tabs" aria-label="Main navigation">
+        <a class="tab-link" data-tab="home" href="#home">Home</a>
+        <a class="tab-link" data-tab="browse" href="#browse">Browse</a>
+        <a class="tab-link" data-tab="verify" href="#verify">Verification</a>
+        <a class="tab-link" data-tab="landlords" href="#landlords">Landlords</a>
+        <a class="tab-link cta" data-tab="join" href="#join">Join Free</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HOME -->
+  <section id="view-home" class="view">
+    <div class="hero">
+      <div style="color:#6ee7b7;font-size:.8rem;font-weight:700;margin-bottom:8px;">CANNOCK, HEDNESFORD &amp; STAFFORDSHIRE</div>
+      <h1>Find Verified Local Trades. No Bidding Wars.</h1>
+      <p>Auto Trader-style search: filter by trade and postcode, inspect compliance specs, and call or WhatsApp direct.</p>
+      <form id="heroForm" class="search-box">
+        <select id="heroTrade">
+          <option value="">All Trades</option>
+          <option value="Electrician">Electrician</option>
+          <option value="Plumber & Gas">Plumber &amp; Gas</option>
+          <option value="Roofer">Roofer</option>
+        </select>
+        <input id="heroArea" type="text" placeholder="Town or postcode (e.g. WS12, Cannock)" />
+        <button class="btn btn-green" type="submit">Search</button>
+      </form>
+    </div>
+    <div class="wrap">
+      <div class="panel" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+        <div>
+          <strong>Founding Member Offer: 6 Months Free</strong>
+          <div style="color:var(--slate);font-size:.92rem;">Zero lead fees • Direct Call &amp; WhatsApp • Optional +£35 logo add-on</div>
+        </div>
+        <a class="btn btn-green" href="#join">Claim Free Spot</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- BROWSE -->
+  <section id="view-browse" class="view">
+    <div class="wrap">
+      <div class="panel" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+        <input id="browseArea" type="text" placeholder="Filter by town, postcode or ticket..." style="flex:1;min-width:200px;padding:10px;border:1px solid var(--border);border-radius:8px;" />
+        <select id="browseTrade" style="padding:10px;border:1px solid var(--border);border-radius:8px;">
+          <option value="">All Trades</option>
+          <option value="Electrician">Electrician</option>
+          <option value="Plumber & Gas">Plumber &amp; Gas</option>
+          <option value="Roofer">Roofer</option>
+        </select>
+      </div>
+      <div id="cardsContainer" class="grid"></div>
+    </div>
+  </section>
+
+  <!-- VERIFICATION -->
+  <section id="view-verify" class="view">
+    <div class="wrap">
+      <div class="panel">
+        <h1 style="margin-bottom:8px;">How Verification Works</h1>
+        <p style="color:var(--slate);margin-bottom:14px;">Every trade on TradeProof is checked before listing—no pay-to-win badges and no 5-way shared lead spam.</p>
+        <div class="pill">1. Photo ID Checked</div>
+        <div class="pill">2. Liability &amp; Tickets Checked</div>
+        <div class="pill">3. Real Work Proof</div>
+        <p style="margin-top:14px;font-size:.94rem;"><strong>Pricing:</strong> 6 months free Founding Member in Cannock &amp; Staffordshire, then £15–£25/month flat. Zero commission.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- LANDLORDS -->
+  <section id="view-landlords" class="view">
+    <div class="wrap cols">
+      <div class="panel">
+        <h1 style="margin-bottom:8px;">Landlord Bench Waitlist</h1>
+        <p style="color:var(--slate);">Keep a saved shortlist of Gas Safe engineers, NICEIC electricians, and roofers across WS11, WS12, and Staffordshire.</p>
+      </div>
+      <form id="landlordForm" class="panel">
+        <div class="field"><label for="lName">Name or Agency</label><input id="lName" required placeholder="Staffs Lettings" /></div>
+        <div class="field"><label for="lEmail">Email</label><input id="lEmail" type="email" required placeholder="you@example.co.uk" /></div>
+        <button class="btn btn-green" style="width:100%;" type="submit">Join Waitlist</button>
+        <p id="lMsg" style="color:var(--green-dark);font-weight:700;margin-top:10px;"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- JOIN -->
+  <section id="view-join" class="view">
+    <div class="wrap cols">
+      <div class="panel">
+        <h1 style="margin-bottom:8px;">Join as a Founding Member</h1>
+        <p style="color:var(--slate);margin-bottom:12px;">6 months free in Cannock, Hednesford &amp; Staffordshire. Direct Call and WhatsApp enquiries straight to your phone.</p>
+        <div class="pill">✓ Spec Sheet</div>
+        <div class="pill">✓ Zero Lead Fees</div>
+        <div class="pill">✓ Cancel Anytime</div>
+      </div>
+      <form id="joinForm" class="panel">
+        <div class="field"><label for="jName">Full Name</label><input id="jName" required placeholder="Dave Harrison" /></div>
+        <div class="field">
+          <label for="jTrade">Trade</label>
+          <select id="jTrade" required>
+            <option value="Electrician">Electrician</option>
+            <option value="Plumber & Gas">Plumber &amp; Gas</option>
+            <option value="Roofer">Roofer</option>
+          </select>
+        </div>
+        <div class="field"><label for="jArea">Area / Postcode</label><input id="jArea" required placeholder="Hednesford, WS12" /></div>
+        <div class="field"><label for="jPhone">Phone / WhatsApp</label><input id="jPhone" required placeholder="07700 900123" /></div>
+        <label style="display:flex;gap:8px;align-items:center;margin-bottom:12px;font-size:.9rem;">
+          <input id="jLogo" type="checkbox" /> Add custom company logo (+£35 one-off)
+        </label>
+        <button class="btn btn-green" style="width:100%;" type="submit">Request Founding Spot</button>
+        <p id="jMsg" style="color:var(--green-dark);font-weight:700;margin-top:10px;"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- SPEC SHEET MODAL -->
+  <div id="modalBg" class="modal-bg">
+    <div id="modalCard" class="modal-card"></div>
+  </div>
+
+  <script>
+    const FALLBACK_IMG = "data:image/svg+xml;utf8," + encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="240"><rect width="100%" height="100%" fill="#0b1324"/><text x="50%" y="50%" fill="#6ee7b7" font-family="sans-serif" font-size="20" text-anchor="middle" dy=".3em">TradeProof Verified</text></svg>'
+    );
+
+    const TRADES = [
+      { id: 1, name: "P. J. Harrison Electrical", trade: "Electrician", area: "Cannock & Hednesford (WS11 / WS12)", spec: "NICEIC • £5M Liability • 12 Yrs", phone: "07700900123", wa: "447700900123", bio: "Fuse boards, EICRs, EV chargers & rewires.", img: FALLBACK_IMG },
+      { id: 2, name: "A. J. Cooper Plumbing & Heating", trade: "Plumber & Gas", area: "Cannock & Rugeley (WS11 / WS15)", spec: "Gas Safe • £5M Liability • 15 Yrs", phone: "07700900456", wa: "447700900456", bio: "Boilers, breakdowns, CP12s & plumbing.", img: FALLBACK_IMG },
+      { id: 3, name: "Staffordshire Roofing & Care", trade: "Roofer", area: "Hednesford & Great Wyrley (WS12 / WS6)", spec: "NFRC • £5M Liability • 18 Yrs", phone: "07700900789", wa: "447700900789", bio: "Re-roofs, slate repairs, flat roofs & gutters.", img: FALLBACK_IMG }
+    ];
+
+    const VALID_TABS = ["home", "browse", "verify", "landlords", "join"];
+
+    function setTab(tabName) {
+      const target = VALID_TABS.includes(tabName) ? tabName : "home";
+      document.querySelectorAll(".view").forEach(el => el.classList.remove("active"));
+      document.getElementById("view-" + target).classList.add("active");
+      document.querySelectorAll(".tab-link").forEach(a => {
+        a.classList.toggle("active", a.dataset.tab === target);
+      });
+      if (target === "browse") renderCards();
+    }
+
+    function renderCards() {
+      const trade = document.getElementById("browseTrade").value;
+      const query = document.getElementById("browseArea").value.trim().toLowerCase();
+      const container = document.getElementById("cardsContainer");
+
+      const matches = TRADES.filter(t => {
+        if (trade && t.trade !== trade) return false;
+        if (!query) return true;
+        return (t.name + " " + t.area + " " + t.spec + " " + t.bio).toLowerCase().includes(query);
+      });
+
+      if (!matches.length) {
+        container.innerHTML = '<div class="panel">No verified trades match that filter.</div>';
+        return;
+      }
+
+      container.innerHTML = matches.map(t => `
+        <article class="card">
+          <img src="${t.img}" alt="${t.name}" />
+          <div>
+            <h2 style="font-size:1.1rem;">${t.name}</h2>
+            <div style="color:var(--slate);font-size:.9rem;">${t.trade} • ${t.area}</div>
+            <div class="pill">✓ Verified</div>
+            <div class="pill">${t.spec}</div>
+            <p style="font-size:.92rem;">${t.bio}</p>
+          </div>
+          <div class="grid">
+            <button class="btn btn-green" type="button" data-open="${t.id}">Spec Sheet</button>
+            <a class="btn" href="tel:${t.phone}">Call</a>
+            <a class="btn" target="_blank" rel="noopener" href="https://wa.me/${t.wa}">WhatsApp</a>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function openModal(id) {
+      const t = TRADES.find(x => x.id === Number(id));
+      if (!t) return;
+      document.getElementById("modalCard").innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
+          <h2>${t.name}</h2>
+          <button class="btn" type="button" id="closeModalBtn">✕</button>
+        </div>
+        <p style="color:var(--slate);margin:8px 0;">${t.trade} • ${t.area}</p>
+        <div class="pill">✓ ID Verified</div>
+        <div class="pill">${t.spec}</div>
+        <p style="margin:12px 0;">${t.bio}</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a class="btn btn-green" href="tel:${t.phone}">Call ${t.phone}</a>
+          <a class="btn" target="_blank" rel="noopener" href="https://wa.me/${t.wa}">WhatsApp</a>
+        </div>
+      `;
+      document.getElementById("modalBg").classList.add("open");
+      document.getElementById("closeModalBtn").addEventListener("click", closeModal);
+    }
+
+    function closeModal() {
+      document.getElementById("modalBg").classList.remove("open");
+    }
+
+    window.addEventListener("hashchange", () => {
+      setTab(window.location.hash.replace("#", ""));
+    });
+
+    document.getElementById("heroForm").addEventListener("submit", e => {
+      e.preventDefault();
+      document.getElementById("browseTrade").value = document.getElementById("heroTrade").value;
+      document.getElementById("browseArea").value = document.getElementById("heroArea").value;
+      window.location.hash = "#browse";
+      setTab("browse");
+    });
+
+    document.getElementById("browseTrade").addEventListener("change", renderCards);
+    document.getElementById("browseArea").addEventListener("input", renderCards);
+
+    document.getElementById("cardsContainer").addEventListener("click", e => {
+      const btn = e.target.closest("[data-open]");
+      if (btn) openModal(btn.dataset.open);
+    });
+
+    document.getElementById("modalBg").addEventListener("click", e => {
+      if (e.target.id === "modalBg") closeModal();
+    });
+
+    document.getElementById("joinForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const extra = document.getElementById("jLogo").checked ? " (+£35 logo add-on)" : "";
+      document.getElementById("jMsg").textContent = "Founding spot logged" + extra + ". Send your tickets on WhatsApp next.";
+    });
+
+    document.getElementById("landlordForm").addEventListener("submit", e => {
+      e.preventDefault();
+      document.getElementById("lMsg").textContent = "Added to the Staffordshire Landlord Bench waitlist.";
+    });
+
+    setTab(window.location.hash.replace("#", "") || "home");
+    renderCards();
+  </script>
+</body>
+</html>
