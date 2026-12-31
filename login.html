@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Member Login — TradeProof UK</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: #f4f6f8; margin: 0; padding: 24px 16px; color: #1a202c; }
+    .card { max-width: 440px; margin: 32px auto; background: #fff; padding: 28px; border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,0.08); }
+    h1 { margin: 0 0 6px; font-size: 22px; }
+    p.sub { margin: 0 0 20px; font-size: 14px; color: #4a5568; }
+    label { display: block; font-size: 13px; font-weight: 600; margin: 12px 0 4px; }
+    input { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e0; border-radius: 8px; font-size: 15px; }
+    button { width: 100%; padding: 12px; margin-top: 14px; border: none; border-radius: 8px; font-size: 15px; font-weight: 600; cursor: pointer; }
+    .btn-primary { background: #1e40af; color: #fff; }
+    .btn-secondary { background: #e2e8f0; color: #1a202c; }
+    .btn-danger { background: #dc2626; color: #fff; }
+    .msg { margin-top: 14px; font-size: 14px; padding: 10px; border-radius: 8px; display: none; }
+    .msg.ok { background: #dcfce7; color: #166534; display: block; }
+    .msg.err { background: #fee2e2; color: #991b1b; display: block; }
+    .back { display: inline-block; margin-top: 16px; font-size: 14px; color: #1e40af; text-decoration: none; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <!-- Logged-out View -->
+    <div id="auth-view">
+      <h1>TradeProof UK</h1>
+      <p class="sub">Member Login &amp; Sign Up</p>
+      <label for="email">Email address</label>
+      <input type="email" id="email" placeholder="you@example.com" />
+      <label for="password">Password</label>
+      <input type="password" id="password" placeholder="At least 6 characters" />
+      <button class="btn-primary" onclick="signIn()">Log In</button>
+      <button class="btn-secondary" onclick="signUp()">Create Account</button>
+      <a class="back" href="index.html">← Back to TradeProof UK</a>
+    </div>
+
+    <!-- Logged-in Profile View -->
+    <div id="profile-view" class="hidden">
+      <h1>Your Trade Profile</h1>
+      <p class="sub" id="user-email"></p>
+      <label for="business_name">Business Name</label>
+      <input type="text" id="business_name" placeholder="e.g. Cannock Plumbing Ltd" />
+      <label for="trade">Trade</label>
+      <input type="text" id="trade" placeholder="e.g. Plumber, Electrician" />
+      <label for="postcode">Postcode</label>
+      <input type="text" id="postcode" placeholder="e.g. WS11" />
+      <label for="whatsapp">WhatsApp Number</label>
+      <input type="text" id="whatsapp" placeholder="e.g. 07950790786" />
+      <button class="btn-primary" onclick="saveProfile()">Save Profile</button>
+      <button class="btn-danger" onclick="signOut()">Log Out</button>
+      <a class="back" href="index.html">← Back to TradeProof UK</a>
+    </div>
+
+    <div id="status-msg" class="msg"></div>
+  </div>
+
+  <script>
+    const SUPABASE_URL = 'https://fgsazfypuvwhyuyhawww.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_vTKke4PTOtX1FdGXnXidRQ_dSpQlfhA';
+    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    const msgBox = document.getElementById('status-msg');
+    function showMsg(text, isError = false) {
+      msgBox.textContent = text;
+      msgBox.className = isError ? 'msg err' : 'msg ok';
+    }
+
+    async function signUp() {
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+      const { error } = await sb.auth.signUp({ email, password });
+      if (error) return showMsg(error.message, true);
+      showMsg('Account created! Check your email to confirm (if required), or click Log In.');
+    }
+
+    async function signIn() {
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+      const { data, error } = await sb.auth.signInWithPassword({ email, password });
+      if (error) return showMsg(error.message, true);
+      showMsg('Logged in!');
+      showProfileView(data.user);
+    }
+
+    async function signOut() {
+      await sb.auth.signOut();
+      document.getElementById('profile-view').classList.add('hidden');
+      document.getElementById('auth-view').classList.remove('hidden');
+      showMsg('Logged out.');
+    }
+
+    function showProfileView(user) {
+      document.getElementById('auth-view').classList.add('hidden');
+      document.getElementById('profile-view').classList.remove('hidden');
+      document.getElementById('user-email').textContent = 'Signed in as ' + user.email;
+    }
+
+    async function saveProfile() {
+      const { error } = await sb.from('profiles').insert([{
+        business_name: document.getElementById('business_name').value.trim(),
+        trade: document.getElementById('trade').value.trim(),
+        postcode: document.getElementById('postcode').value.trim(),
+        whatsapp: document.getElementById('whatsapp').value.trim()
+      }]);
+      if (error) return showMsg('Error saving: ' + error.message, true);
+      showMsg('Profile saved to TradeProof UK!');
+    }
+
+    sb.auth.getSession().then(({ data: { session } }) => {
+      if (session) showProfileView(session.user);
+    });
+  </script>
+</body>
+</html>
